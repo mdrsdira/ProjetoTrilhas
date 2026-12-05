@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulário de inscrição no Programa Trilhas.">
+  <meta name="theme-color" content="#25349f">
+  <title>Formulário de inscrição · Programa Trilhas</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    
+    <section class="form-side" aria-labelledby="titulo">
+      <div class="form-wrap">
+        <header class="intro">
+          <h1 id="titulo" class="intro__title">Formulário de inscrição</h1>
+          <p class="intro__text">Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+        </header>
+
+        <form id="form" class="form" novalidate>
+          <fieldset class="group">
+            <legend class="group__title">Informações do participante</legend>
+
+            <div class="field" data-field>
+              <label class="field__label" for="nome">Nome completo</label>
+              <div class="field__control">
+                <input class="field__input" id="nome" name="nome" type="text" autocomplete="name" placeholder="Maria Silva" required data-validate="fullName">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="nome-erro" role="status"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label class="field__label" for="nascimento">Data de nascimento</label>
+              <div class="field__control">
+                <input class="field__input" id="nascimento" name="nascimento" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" required data-validate="birthDate" data-mask="date">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="nascimento-erro" role="status"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label class="field__label" for="cpf">CPF</label>
+              <div class="field__control">
+                <input class="field__input" id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required data-validate="cpf" data-mask="cpf">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="cpf-erro" role="status"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label class="field__label" for="sexo">Sexo</label>
+              <div class="field__control field__control--select">
+                <select class="field__input" id="sexo" name="sexo">
+                  <option value="" selected disabled>Selecione</option>
+                  <option>Feminino</option>
+                  <option>Masculino</option>
+                  <option>Não-Binário</option>
+                  <option>Prefiro não informar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" data-field>
+              <label class="field__label" for="email">E-mail</label>
+              <div class="field__control">
+                <input class="field__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com" required data-validate="email" spellcheck="false" autocapitalize="off">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="email-erro" role="status"></p>
+            </div>
+
+            <div class="field" data-field>
+              <label class="field__label" for="telefone">Telefone</label>
+              <div class="field__control">
+                <input class="field__input" id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15" required data-validate="phone" data-mask="phone">
+                <span class="field__status" aria-hidden="true"></span>
+              </div>
+              <p class="field__error" id="telefone-erro" role="status"></p>
+            </div>
+          </fieldset>
+
+          <div class="field field--terms" data-field>
+            <label class="check">
+              <input type="checkbox" id="termos" name="termos" required>
+              <span class="check__box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+              <span class="check__text">
+                Declaro que li e concordo com os <a href="#" class="link">Termos e Condições</a>
+                e com a <a href="#" class="link">Política de Privacidade</a>.
+              </span>
+            </label>
+            <p class="field__error" id="termos-erro" role="status"></p>
+          </div>
+
+          <div class="actions">
+            <button type="reset" class="btn btn--outline">Cancelar</button>
+            <button type="submit" class="btn btn--primary">Fazer inscrição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+   
+    <aside class="art-side" aria-label="Programa Trilhas">
+      <div class="art-side__pattern" aria-hidden="true"></div>
+      <div class="art-side__inner">
+        <img class="art-side__img" src="assets/ilustracao.svg" width="540" height="410"
+             alt="Ilustração de uma pilha de livros com notebook, lápis, mochila e controle de videogame">
+        <div class="brands">
+          <span class="brands__trilhas">
+            <img src="assets/logo-trilhas.svg" alt="" width="22" height="22">
+            trilhas
+          </span>
+          <span class="brands__divider" aria-hidden="true"></span>
+          <span class="brands__inova">INOVA<small>Maranhão</small></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+
+  <div class="toast" role="alert" aria-live="assertive" data-toast hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>
+    <p data-toast-text></p>
+  </div>
+
+
+  <dialog class="modal" id="sucesso" aria-labelledby="sucesso-titulo">
+    <div class="modal__seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h2 id="sucesso-titulo" class="modal__title">Inscrição realizada, <span data-success-name>participante</span>!</h2>
+    <p class="modal__text">
+      Recebemos seus dados. As próximas etapas do Programa Trilhas serão enviadas
+      para <strong data-success-email>—</strong>.
+    </p>
+    <form method="dialog">
+      <button class="btn btn--primary btn--block" type="submit">Concluir</button>
+    </form>
+  </dialog>
+
+  <script src="js/validators.js"></script>
+  <script src="js/masks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
